@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAtorii 🎉 | CIMAGE College Holi Mela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-assets.js"></script>
+<style>
+:root {
+  --pink:#ff3cf4; --orange:#ff8f2b; --yellow:#ffe45e;
+  --green:#63ff9f; --blue:#4dd8ff; --purple:#b48cff;
+  --white:#0d1020; --dark:#f5f7ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#070914;color:var(--dark);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cursor{width:20px;height:20px;border-radius:50%;background:var(--yellow);position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:difference;}
+
+/* HOLI BG */
+.holi-bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(180,140,255,0.35), transparent 34%),
+    radial-gradient(circle at 86% 15%, rgba(77,216,255,0.32), transparent 36%),
+    radial-gradient(circle at 60% 84%, rgba(255,60,244,0.26), transparent 40%),
+    linear-gradient(135deg,#060816 0%,#10162b 52%,#080a19 100%);}
+.color-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.35;animation:blobFloat 8s ease-in-out infinite;}
+.blob1{width:400px;height:400px;background:var(--pink);top:-100px;left:-100px;}
+.blob2{width:350px;height:350px;background:var(--orange);top:20%;right:-50px;animation-delay:2s;}
+.blob3{width:300px;height:300px;background:var(--yellow);bottom:10%;left:20%;animation-delay:4s;}
+.blob4{width:250px;height:250px;background:var(--green);bottom:-50px;right:20%;animation-delay:1s;}
+.blob5{width:200px;height:200px;background:var(--purple);top:50%;left:40%;animation-delay:3s;}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-30px) scale(1.05);}66%{transform:translate(-20px,20px) scale(0.95);}}
+
+/* SECTIONS */
+.section{position:fixed;inset:0;z-index:1;min-height:100vh;overflow-y:auto;display:none;}
+.section.active{display:block;}
+
+/* LANDING */
+#landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:20px;}
+#landing.active{display:flex;}
+.holi-tag{background:linear-gradient(135deg,var(--pink),var(--blue));color:white;padding:8px 24px;border-radius:50px;
+  font-size:0.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:inline-block;
+  margin-bottom:20px;animation:fadeInDown 0.8s ease;box-shadow:0 0 18px rgba(255,60,244,0.7);}
+.main-title{font-family:'Baloo 2',cursive;font-size:clamp(4rem,12vw,9rem);font-weight:900;line-height:0.9;
+  margin-bottom:10px;animation:titlePop 1s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;}
+.title-puri{background:linear-gradient(135deg,var(--yellow),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;}
+.title-amp{background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:0.5em;display:block;}
+.title-pop{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;}
+@keyframes titlePop{from{opacity:0;transform:scale(0.5) rotate(-5deg);}to{opacity:1;transform:scale(1) rotate(0deg);}}
+.subtitle{color:rgba(236,245,255,0.9);font-size:1.1rem;font-weight:700;margin-bottom:30px;animation:fadeInUp 0.8s ease 0.8s both;}
+.floating-items{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.float-item{position:absolute;font-size:2.5rem;animation:floatUp 6s ease-in-out infinite;opacity:0.7;}
+.float-item:nth-child(1){left:5%;animation-delay:0s;font-size:3rem;}
+.float-item:nth-child(2){left:15%;animation-delay:1s;}
+.float-item:nth-child(3){left:80%;animation-delay:2s;font-size:2rem;}
+.float-item:nth-child(4){left:90%;animation-delay:0.5s;}
+.float-item:nth-child(5){left:50%;animation-delay:3s;font-size:1.5rem;}
+.float-item:nth-child(6){left:65%;animation-delay:1.5s;font-size:2.8rem;}
+.float-item:nth-child(7){left:35%;animation-delay:2.5s;}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(0deg);opacity:0;}10%{opacity:0.7;}90%{opacity:0.7;}100%{transform:translateY(-20vh) rotate(360deg);opacity:0;}}
+.landing-offers{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-bottom:35px;animation:fadeInUp 0.8s ease 1s both;}
+.offer-pill{background:rgba(15,22,40,0.72);backdrop-filter:blur(12px);border:2px solid rgba(77,216,255,0.45);
+  color:#eff6ff;padding:10px 20px;border-radius:50px;font-weight:800;font-size:0.95rem;box-shadow:0 0 12px rgba(77,216,255,0.35);}
+.offer-pill span{color:var(--yellow);}
+.cta-btn{background:linear-gradient(135deg,var(--pink),var(--orange));color:white;border:none;padding:18px 50px;
+  border-radius:50px;font-size:1.3rem;font-weight:800;cursor:pointer;font-family:'Baloo 2',cursive;
+  box-shadow:0 8px 40px rgba(255,60,172,0.5);transition:all 0.3s;animation:fadeInUp 0.8s ease 1.2s both;position:relative;overflow:hidden;}
+.cta-btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 15px 50px rgba(255,60,172,0.6);}
+.college-tag{margin-top:20px;color:rgba(227,241,255,0.72);font-size:0.85rem;animation:fadeInUp 0.8s ease 1.4s both;}
+
+/* MENU */
+#menu{background:#0b1022;padding:0;}
+.menu-header{background:linear-gradient(135deg,#171a39,#132a46);padding:40px 20px 60px;text-align:center;position:relative;overflow:hidden;}
+.menu-header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;background:var(--white);border-radius:50% 50% 0 0/40px 40px 0 0;}
+.menu-header h2{font-family:'Baloo 2',cursive;font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--yellow),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.menu-header p{color:rgba(224,239,255,0.86);margin-top:8px;}
+.menu-header .back-btn{background:rgba(255,255,255,0.1);border:2px solid rgba(77,216,255,0.45);color:#eaf5ff;}
+.menu-body{padding:30px 20px;max-width:700px;margin:0 auto;}
+.prebook-banner{background:linear-gradient(135deg,#FF3CAC,#FF6B35);border-radius:20px;padding:20px;text-align:center;
+  color:white;margin-bottom:30px;box-shadow:0 8px 30px rgba(255,60,172,0.3);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(255,60,172,0.3);}50%{box-shadow:0 8px 50px rgba(255,60,172,0.6);}}
+.prebook-banner h3{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:900;}
+.menu-section-title{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--dark);margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.menu-section-title{color:#7ef7ff;text-shadow:0 0 12px rgba(77,216,255,0.65);}
+.menu-section-title::after{content:'';flex:1;height:3px;background:linear-gradient(90deg,var(--orange),transparent);border-radius:2px;}
+.menu-card{background:rgba(17,23,46,0.85);border-radius:20px;padding:20px;margin-bottom:15px;display:flex;align-items:center;
+  box-shadow:0 0 0 1px rgba(77,216,255,0.2), 0 10px 30px rgba(0,0,0,0.35);border:2px solid transparent;transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden;}
+.menu-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 0 18px rgba(77,216,255,0.45);}
+.menu-card.selected{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,60,244,0.16),rgba(77,216,255,0.1));}
+.item-emoji{font-size:3rem;margin-right:15px;}
+.item-emoji.image{font-size:0;display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#fff0f8,#fff8f0);}
+.item-emoji.image img{width:100%;height:100%;object-fit:cover;display:block;}
+.item-info{flex:1;}
+.item-name{font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:900;color:#f4f8ff;}
+.item-desc{font-size:0.85rem;color:#b8c9df;margin-top:2px;}
+.item-prices{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.price-original{font-size:0.85rem;color:#aaa;text-decoration:line-through;}
+.price-offer{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:900;color:var(--pink);}
+.price-label{font-size:0.7rem;background:var(--green);color:white;padding:2px 8px;border-radius:20px;font-weight:700;}
+.qty-control{display:flex;align-items:center;gap:12px;margin-top:12px;}
+.qty-btn{width:32px;height:32px;border-radius:50%;border:2px solid var(--orange);background:white;
+  color:var(--orange);font-size:1.2rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.qty-btn:hover{background:var(--orange);color:white;}
+.qty-num{font-weight:800;font-size:1.1rem;min-width:20px;text-align:center;}
+.cart-footer{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(8,12,26,0.95);padding:15px 20px;
+  box-shadow:0 -10px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(77,216,255,0.18);display:none;}
+.cart-footer.visible{display:block;}
+.cart-inner{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.cart-info small{display:block;color:#bed4ef;font-size:0.8rem;}
+.cart-info strong{font-family:'Baloo 2',cursive;font-size:1.3rem;color:var(--pink);}
+
+/* FORM */
+#orderform{background:#0b1022;padding:0;}
+.form-header{background:linear-gradient(135deg,#FF3CAC,#FF6B35);padding:40px 20px 60px;text-align:center;position:relative;}
+.form-header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;background:var(--white);border-radius:50% 50% 0 0/40px 40px 0 0;}
+.form-header h2{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:900;color:white;}
+.form-header p{color:rgba(255,255,255,0.85);margin-top:5px;}
+.form-body{padding:30px 20px;max-width:600px;margin:0 auto;}
+.order-summary-box{background:linear-gradient(135deg,rgba(20,27,53,0.9),rgba(13,19,41,0.9));border-radius:16px;padding:20px;margin-bottom:25px;border:2px solid rgba(77,216,255,0.3);color:#eaf5ff;}
+.order-summary-box h4{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:900;margin-bottom:10px;color:#ffb7ff;text-shadow:0 0 10px rgba(255,60,244,0.55);}
+.summary-row{display:flex;justify-content:space-between;padding:5px 0;font-size:0.95rem;color:#d6e8ff;}
+.summary-total{border-top:2px dashed rgba(77,216,255,0.35);margin-top:10px;padding-top:10px;font-weight:800;font-size:1.1rem;}
+.summary-total span:last-child{color:var(--pink);font-family:'Baloo 2',cursive;font-size:1.3rem;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-weight:700;margin-bottom:8px;color:#d6e8ff;font-size:0.95rem;}
+.form-group input{width:100%;padding:14px 18px;border:2px solid #e8e8e8;border-radius:14px;font-size:1rem;
+  font-family:'Nunito',sans-serif;transition:all 0.3s;background:white;outline:none;}
+.form-group input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,60,172,0.1);}
+.college-fixed{background:rgba(20,27,53,0.9);padding:14px 18px;border-radius:14px;font-weight:700;color:#d6e8ff;border:2px solid rgba(77,216,255,0.3);font-size:0.95rem;}
+
+/* PAYMENT */
+#payment{background:#0b1022;padding:0;}
+.pay-header{background:linear-gradient(135deg,#6BCB77,#4D96FF);padding:40px 20px 60px;text-align:center;position:relative;}
+.pay-header::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:40px;background:var(--white);border-radius:50% 50% 0 0/40px 40px 0 0;}
+.pay-header h2{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:900;color:white;}
+.pay-body{padding:30px 20px;max-width:600px;margin:0 auto;}
+.amount-box{background:linear-gradient(135deg,var(--pink),var(--orange));border-radius:20px;padding:25px;text-align:center;
+  color:white;margin-bottom:25px;box-shadow:0 8px 30px rgba(255,60,172,0.3);}
+.amount-box p{font-size:0.9rem;opacity:0.9;}
+.amount-box h2{font-family:'Baloo 2',cursive;font-size:3rem;font-weight:900;}
+.upi-box{background:rgba(17,23,46,0.86);border-radius:20px;padding:20px;margin-bottom:15px;border:2px solid rgba(77,216,255,0.25);box-shadow:0 8px 24px rgba(0,0,0,0.35);}
+.upi-box h4{font-family:'Baloo 2',cursive;font-weight:800;margin-bottom:12px;font-size:1.1rem;}
+.upi-id-display{background:linear-gradient(135deg,rgba(22,30,58,0.95),rgba(17,24,48,0.95));border-radius:12px;padding:14px 18px;
+  font-weight:800;font-size:1.1rem;color:#f1f7ff;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border:1px solid rgba(77,216,255,0.3);}
+.copy-btn{background:var(--blue);color:white;border:none;padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.copy-btn:hover{background:var(--dark);}
+.qr-placeholder{background:linear-gradient(135deg,rgba(17,23,46,0.86),rgba(13,18,38,0.86));border-radius:16px;padding:40px;text-align:center;border:3px dashed rgba(77,216,255,0.35);margin-bottom:15px;}
+.qr-placeholder h4{font-family:'Baloo 2',cursive;font-size:1.5rem;margin-bottom:5px;color:#86f8ff;text-shadow:0 0 10px rgba(77,216,255,0.6);}
+.qr-img{max-width:220px;width:100%;border-radius:12px;display:none;margin:0 auto 12px;box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+.upload-area{border:3px dashed var(--pink);border-radius:16px;padding:30px;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(19,25,49,0.85);margin-bottom:20px;}
+.upload-area:hover{background:rgba(25,31,60,0.92);border-color:var(--blue);}
+.upload-area input{display:none;}
+.upload-area label{cursor:pointer;display:block;}
+.upload-icon{font-size:2.5rem;margin-bottom:10px;}
+.upload-area h4{font-weight:800;color:var(--pink);margin-bottom:5px;}
+.upload-area p{color:#c2d4eb;font-size:0.85rem;}
+.upload-preview{max-width:100%;border-radius:12px;margin-top:15px;display:none;}
+
+/* CONFIRMATION */
+#confirmation{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:30px;}
+#confirmation.active{display:flex;}
+.confirm-card{background:linear-gradient(135deg,rgba(15,21,44,0.94),rgba(10,14,33,0.94));backdrop-filter:blur(20px);border-radius:30px;padding:50px 40px;max-width:500px;width:100%;box-shadow:0 0 0 1px rgba(77,216,255,0.25),0 20px 80px rgba(0,0,0,0.4);}
+.confirm-emoji{font-size:5rem;animation:bounceIn 0.8s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes bounceIn{from{transform:scale(0);}to{transform:scale(1);}}
+.confirm-card h2{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:900;margin:15px 0 10px;color:#88fbff;text-shadow:0 0 12px rgba(77,216,255,0.65);}
+.confirm-details{background:rgba(19,26,50,0.85);border-radius:16px;padding:15px;margin:20px 0;text-align:left;color:#e8f3ff;}
+.confirm-row{display:flex;justify-content:space-between;padding:6px 0;font-size:0.9rem;}
+.confirm-row:not(:last-child){border-bottom:1px solid rgba(77,216,255,0.22);}
+
+/* ADMIN */
+#admin{background:#0b1022;min-height:100vh;padding:0;}
+.admin-header{background:linear-gradient(135deg,#171a39,#132a46);padding:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.admin-header h2{font-family:'Baloo 2',cursive;color:#eaf5ff;font-size:1.5rem;text-shadow:0 0 12px rgba(77,216,255,0.6);}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto;width:100%;}
+.admin-body{padding:20px;max-width:1200px;margin:0 auto;}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px;margin-bottom:25px;}
+.stat-card{background:rgba(17,23,46,0.9);border-radius:16px;padding:20px;text-align:center;box-shadow:0 0 0 1px rgba(77,216,255,0.2),0 8px 20px rgba(0,0,0,0.35);}
+.stat-num{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:900;color:var(--pink);}
+.stat-label{font-size:0.78rem;color:#bfd1e8;font-weight:700;}
+.export-btn{background:linear-gradient(135deg,var(--green),#2ecc71);color:white;border:none;padding:12px 25px;
+  border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'Baloo 2',cursive;transition:all 0.3s;}
+.export-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(107,203,119,0.4);}
+.orders-table-wrap{background:rgba(17,23,46,0.9);border-radius:20px;overflow:auto;box-shadow:0 0 0 1px rgba(77,216,255,0.2),0 10px 26px rgba(0,0,0,0.35);}
+.orders-table{width:100%;border-collapse:collapse;font-size:0.82rem;min-width:900px;}
+.orders-table th{background:#111935;color:#eaf5ff;padding:14px 10px;text-align:left;font-weight:700;white-space:nowrap;}
+.orders-table td{padding:11px 10px;border-bottom:1px solid rgba(77,216,255,0.15);vertical-align:middle;color:#e5f0ff;}
+.orders-table tr:last-child td{border-bottom:none;}
+.orders-table tr:hover td{background:rgba(77,216,255,0.08);}
+.badge-pending{padding:5px 10px;border-radius:20px;font-size:0.73rem;font-weight:700;background:#fff3e0;color:#e67e22;border:2px solid #f0c080;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.badge-delivered{padding:5px 10px;border-radius:20px;font-size:0.73rem;font-weight:700;background:#e8f8ec;color:#27ae60;border:2px solid #a8e6b8;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.ss-btn{background:linear-gradient(135deg,#4D96FF,#6BCB77);color:white;border:none;padding:5px 10px;border-radius:8px;font-size:0.73rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.ss-btn:hover{transform:scale(1.08);}
+.no-ss{color:#ccc;font-size:0.73rem;font-style:italic;}
+.approval-btn{padding:6px 10px;border-radius:10px;border:none;font-size:0.73rem;font-weight:800;cursor:pointer;white-space:nowrap;}
+.approval-btn.pending{background:#fff1f8;color:#c32774;border:1px solid #ffc7e7;}
+.approval-btn.approved{background:#e9f9ef;color:#1d9154;border:1px solid #bceccf;cursor:default;}
+.approval-note{font-size:0.68rem;color:#b9cae2;margin-top:6px;line-height:1.3;}
+.customer-state{font-size:0.68rem;font-weight:700;margin-top:4px;}
+.customer-state.sent{color:#1d9154;}
+.customer-state.pending{color:#b57719;}
+
+/* SS MODAL */
+.ss-modal{position:fixed;inset:0;background:rgba(0,0,0,0.93);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;}
+.ss-modal.open{display:flex;}
+.ss-modal img{max-width:92vw;max-height:82vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+.ss-close-btn{margin-top:18px;background:white;border:none;padding:10px 30px;border-radius:50px;font-weight:800;cursor:pointer;font-family:'Baloo 2',cursive;font-size:1rem;}
+
+/* ADMIN LOGIN */
+.admin-login{position:fixed;inset:0;background:rgba(26,10,46,0.95);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+.admin-login.open{display:flex;}
+.login-card{background:white;border-radius:24px;padding:40px;width:100%;max-width:350px;text-align:center;}
+.login-card h3{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:900;margin-bottom:20px;}
+.login-card input{width:100%;padding:14px;border:2px solid #e8e8e8;border-radius:12px;font-size:1rem;outline:none;margin-bottom:15px;font-family:'Nunito',sans-serif;}
+.login-card input:focus{border-color:var(--pink);}
+
+/* BUTTONS */
+.next-btn{background:linear-gradient(135deg,var(--pink),var(--orange));color:white;border:none;padding:12px 30px;
+  border-radius:50px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'Baloo 2',cursive;transition:all 0.3s;}
+.next-btn:hover{transform:scale(1.05);}
+.back-btn{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,0.3);
+  color:white;padding:10px 20px;border-radius:50px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.3s;margin-bottom:20px;display:inline-block;}
+
+/* LOADING */
+.loading-overlay{position:fixed;inset:0;background:rgba(26,10,46,0.88);z-index:500;display:none;align-items:center;
+  justify-content:center;flex-direction:column;color:white;font-weight:700;font-size:1.1rem;backdrop-filter:blur(5px);}
+.loading-overlay.visible{display:flex;}
+.spinner{width:50px;height:50px;border:5px solid rgba(255,255,255,0.2);border-top-color:white;border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:20px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#0f1730;color:#ecf6ff;
+  padding:14px 28px;border-radius:50px;font-weight:700;z-index:9999;box-shadow:0 0 14px rgba(77,216,255,0.55);
+  opacity:0;transition:opacity 0.3s;pointer-events:none;font-size:0.95rem;white-space:nowrap;}
+.toast.show{opacity:1;}
+
+.no-orders{text-align:center;padding:60px 20px;color:#c9dbf1;}
+.menu-section-label{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:900;
+  color:#ffb5ff;margin:18px 0 10px;padding:8px 16px;
+  background:linear-gradient(135deg,rgba(25,32,60,0.9),rgba(16,22,44,0.9));
+  border-left:4px solid var(--pink);border-radius:0 12px 12px 0;text-shadow:0 0 10px rgba(255,60,244,0.6);}
+.no-orders h3{font-family:'Baloo 2',cursive;font-size:1.5rem;}
+
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:600px){.orders-table{font-size:0.72rem;}.orders-table th,.orders-table td{padding:8px 6px;}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="holi-bg">
+  <div class="color-blob blob1"></div><div class="color-blob blob2"></div>
+  <div class="color-blob blob3"></div><div class="color-blob blob4"></div><div class="color-blob blob5"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="loading-overlay" id="loading"><div class="spinner"></div><p id="loadingText">Please wait...</p></div>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login" id="adminLogin">
+  <div class="login-card">
+    <div style="font-size:3rem;margin-bottom:10px;">🔐</div>
+    <h3>Admin Access</h3>
+    <input type="password" id="adminPass" placeholder="Enter password" />
+    <button class="next-btn" style="width:100%" onclick="checkAdmin()">Login</button>
+    <button onclick="closeAdminLogin()" style="margin-top:10px;background:none;border:none;color:#666;cursor:pointer;font-family:Nunito,sans-serif;">← Back to site</button>
+  </div>
+</div>
+
+<!-- SS MODAL -->
+<div class="ss-modal" id="ssModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <img id="ssModalImg" src="" alt="Payment Screenshot" />
+  <button class="ss-close-btn" onclick="document.getElementById('ssModal').classList.remove('open')">✕ Close</button>
+</div>
+
+<!-- LANDING -->
+<div id="landing" class="section active">
+  <div class="floating-items">
+    <span class="float-item">🌶️</span><span class="float-item">🥙</span><span class="float-item">✨</span>
+    <span class="float-item">🌶️</span><span class="float-item">🎉</span><span class="float-item">🥘</span><span class="float-item">🌸</span>
+  </div>
+  <div style="position:relative;z-index:2;text-align:center;">
+    <div class="holi-tag">🎉 CIMAGE College Holi Mela 2025</div>
+    <h1 class="main-title">
+      <span class="title-puri">Chatkara</span>
+      <span class="title-amp">🌶️</span>
+      <span class="title-pop">Corner</span>
+    </h1>
+    <p class="subtitle">🌶️ Spicy • Tangy • Chatpata 🌶️</p>
+    <div class="landing-offers">
+      <div class="offer-pill">🥙 Papdi Chaat <span>₹40</span></div>
+      <div class="offer-pill">🫓 Tikki Chaat <span>₹40</span></div>
+      <div class="offer-pill">🌶️ Mix Chaat <span>₹45</span></div>
+      <div class="offer-pill">🎉 Combo <span>₹82</span></div>
+    </div>
+    <button class="cta-btn" onclick="showSection('menu')"><span>🛒 Pre-Book Now!</span></button>
+    <p class="college-tag">📍 CIMAGE College, Patna | One Day Special Stall</p>
+    <p style="margin-top:12px;color:rgba(218,238,255,0.65);font-size:0.8rem;cursor:pointer;" onclick="openAdminLogin()">⚙️ Admin</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="section">
+  <div class="menu-header">
+    <button class="back-btn" onclick="showSection('landing')">← Back</button>
+    <h2>🌶️ Our Menu</h2>
+    <p>Pre-booking special prices — one day only!</p>
+  </div>
+  <div class="menu-body">
+    <div class="prebook-banner">
+      <h3>🌶️ Pre-Book Special Offer!</h3>
+      <p>These prices are ONLY for pre-booking. Grab before it's gone!</p>
+    </div>
+    <div class="menu-section-title">🌶️ Choose Your Items</div>
+    <p style="color:#c7d8ee;font-size:0.85rem;margin-bottom:14px;">👆 Tap a card to select • Use - to reduce/remove</p>
+
+    <!-- SECTION: Individual Items -->
+    <div class="menu-section-label">🍽️ Individual Items</div>
+
+    <div class="menu-card" id="card-papdi">
+      <div class="item-emoji" data-image-key="papdi">🥙</div>
+      <div class="item-info">
+        <div class="item-name">Papdi Chaat</div>
+        <div class="item-desc">Crispy papdi with tangy chutney & spices</div>
+        <div class="qty-control" id="qty-papdi" style="display:none;">
+          <button class="qty-btn" onclick="changeQty('papdi',-1,event)">−</button>
+          <span class="qty-num" id="num-papdi">1</span>
+          <button class="qty-btn" onclick="changeQty('papdi',1,event)">+</button>
+          <span style="font-size:0.85rem;color:#bdd1e9;">plates</span>
+        </div>
+      </div>
+      <div class="item-prices">
+        <span class="price-original">₹45</span>
+        <span class="price-offer">₹40</span>
+        <span class="price-label">PRE-BOOK</span>
+      </div>
+    </div>
+
+    <div class="menu-card" id="card-tikki">
+      <div class="item-emoji" data-image-key="tikki">🫓</div>
+      <div class="item-info">
+        <div class="item-name">Tikki Chaat</div>
+        <div class="item-desc">Crispy aloo tikki with spicy masala & chutneys</div>
+        <div class="qty-control" id="qty-tikki" style="display:none;">
+          <button class="qty-btn" onclick="changeQty('tikki',-1,event)">−</button>
+          <span class="qty-num" id="num-tikki">1</span>
+          <button class="qty-btn" onclick="changeQty('tikki',1,event)">+</button>
+          <span style="font-size:0.85rem;color:#bdd1e9;">plates</span>
+        </div>
+      </div>
+      <div class="item-prices">
+        <span class="price-original">₹45</span>
+        <span class="price-offer">₹40</span>
+        <span class="price-label">PRE-BOOK</span>
+      </div>
+    </div>
+
+    <div class="menu-card" id="card-mix">
+      <div class="item-emoji" data-image-key="mix">🌶️</div>
+      <div class="item-info">
+        <div class="item-name">Mix Chaat</div>
+        <div class="item-desc">Best of everything — mixed chaat blast!</div>
+        <div class="qty-control" id="qty-mix" style="display:none;">
+          <button class="qty-btn" onclick="changeQty('mix',-1,event)">−</button>
+          <span class="qty-num" id="num-mix">1</span>
+          <button class="qty-btn" onclick="changeQty('mix',1,event)">+</button>
+          <span style="font-size:0.85rem;color:#bdd1e9;">plates</span>
+        </div>
+      </div>
+      <div class="item-prices">
+        <span class="price-original">₹50</span>
+        <span class="price-offer">₹45</span>
+        <span class="price-label">PRE-BOOK</span>
+      </div>
+    </div>
+
+    <!-- SECTION: Combo Deals -->
+    <div class="menu-section-label" style="margin-top:10px;">🎉 Combo Deals — Pre-Book Only!</div>
+
+    <div class="menu-card" id="card-combotikki">
+      <div class="item-emoji" data-image-key="combotikki">🔥</div>
+      <div class="item-info">
+        <div class="item-name">Tikki + Mix Chaat Combo</div>
+        <div class="item-desc">Tikki Chaat + Mix Chaat • Pre-booking exclusive!</div>
+        <div class="qty-control" id="qty-combotikki" style="display:none;">
+          <button class="qty-btn" onclick="changeQty('combotikki',-1,event)">−</button>
+          <span class="qty-num" id="num-combotikki">1</span>
+          <button class="qty-btn" onclick="changeQty('combotikki',1,event)">+</button>
+          <span style="font-size:0.85rem;color:#bdd1e9;">combos</span>
+        </div>
+      </div>
+      <div class="item-prices">
+        <span class="price-original">₹95</span>
+        <span class="price-offer">₹82</span>
+        <span class="price-label">COMBO</span>
+      </div>
+    </div>
+
+    <div class="menu-card" id="card-combopapdi">
+      <div class="item-emoji" data-image-key="combopapdi">⭐</div>
+      <div class="item-info">
+        <div class="item-name">Papdi + Mix Chaat Combo</div>
+        <div class="item-desc">Papdi Chaat + Mix Chaat • Pre-booking exclusive!</div>
+        <div class="qty-control" id="qty-combopapdi" style="display:none;">
+          <button class="qty-btn" onclick="changeQty('combopapdi',-1,event)">−</button>
+          <span class="qty-num" id="num-combopapdi">1</span>
+          <button class="qty-btn" onclick="changeQty('combopapdi',1,event)">+</button>
+          <span style="font-size:0.85rem;color:#bdd1e9;">combos</span>
+        </div>
+      </div>
+      <div class="item-prices">
+        <span class="price-original">₹95</span>
+        <span class="price-offer">₹82</span>
+        <span class="price-label">COMBO</span>
+      </div>
+    </div>
+
+    <div style="height:100px;"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-inner">
+      <div class="cart-info">
+        <small id="cartItems">0 items selected</small>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="next-btn" onclick="goToForm()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div id="orderform" class="section">
+  <div class="form-header">
+    <button class="back-btn" onclick="showSection('menu')">← Back</button>
+    <h2>📝 Your Details</h2>
+    <p>Almost there! Tell us about you 😊</p>
+  </div>
+  <div class="form-body">
+    <div class="order-summary-box">
+      <h4>🛒 Your Order</h4>
+      <div id="formSummary"></div>
+      <div class="summary-row summary-total"><span>Total Amount</span><span id="formTotal">₹0</span></div>
+    </div>
+    <div class="form-group"><label>👤 Full Name *</label><input type="text" id="custName" placeholder="Enter your full name" /></div>
+    <div class="form-group"><label>🏫 College</label><div class="college-fixed">CIMAGE College, Patna</div></div>
+    <div class="form-group"><label>🪪 College ID *</label><input type="text" id="custId" placeholder="Enter your college ID" /></div>
+    <div class="form-group"><label>📧 Email Address *</label><input type="email" id="custEmail" placeholder="your@email.com" /></div>
+    <div class="form-group"><label>📱 Phone Number *</label><input type="tel" id="custPhone" placeholder="10-digit mobile number" maxlength="10" /></div>
+    <button class="next-btn" style="width:100%;padding:16px;font-size:1.1rem;" onclick="goToPayment()">Proceed to Payment 💳</button>
+    <div style="height:30px;"></div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="section">
+  <div class="pay-header">
+    <button class="back-btn" onclick="showSection('orderform')">← Back</button>
+    <h2>💳 Payment</h2>
+    <p>Pay & upload screenshot to confirm!</p>
+  </div>
+  <div class="pay-body">
+    <div class="amount-box">
+      <p>Total Amount to Pay</p>
+      <h2 id="payAmount">₹0</h2>
+      <p style="font-size:0.8rem;margin-top:5px;">🎉 Pre-booking special price!</p>
+    </div>
+    <div class="upi-box">
+      <h4>📲 Pay via UPI</h4>
+      <div class="upi-id-display"><span>6203820771-2@axl</span><button class="copy-btn" onclick="copyUPI('6203820771-2@axl')">Copy</button></div>
+      <div class="upi-id-display"><span>Phone: 6203820771</span><button class="copy-btn" onclick="copyUPI('6203820771')">Copy</button></div>
+      <p style="color:#c7d8ee;font-size:0.82rem;margin-top:8px;">📌 Use GPay, PhonePe, Paytm, BHIM</p>
+    </div>
+    <div class="qr-placeholder">
+      <img id="qrImage" class="qr-img" alt="UPI QR Code" />
+      <span id="qrFallback" style="font-size:5rem;display:block;margin-bottom:10px;">📱</span>
+      <h4>Scan QR Code</h4>
+      <p id="qrHelpText" style="color:#c7d8ee;font-size:0.82rem;">Replace this with your actual QR code image</p>
+    </div>
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="screenshotInput" accept="image/*" onchange="previewScreenshot(event)" />
+      <label for="screenshotInput">
+        <div class="upload-icon">📸</div>
+        <h4>Upload Payment Screenshot</h4>
+        <p>Tap to upload your payment confirmation</p>
+        <img id="uploadPreview" class="upload-preview" alt="Preview" />
+      </label>
+    </div>
+    <button class="next-btn" style="width:100%;padding:16px;font-size:1.1rem;margin-bottom:30px;" onclick="submitOrder()">✅ Confirm Order & Get Email</button>
+  </div>
+</div>
+
+<!-- CONFIRMATION -->
+<div id="confirmation" class="section">
+  <div class="holi-bg"><div class="color-blob blob1"></div><div class="color-blob blob2"></div><div class="color-blob blob3"></div></div>
+  <div class="confirm-card" style="position:relative;z-index:2;">
+    <div class="confirm-emoji">🎉</div>
+    <h2>Order Confirmed!</h2>
+    <p style="color:#d8e9ff;line-height:1.6;">Your pre-booking is done! Check your email. See you at the stall! 🫓</p>
+    <div class="confirm-details" id="confirmDetails"></div>
+    <p style="color:#b9d2f2;font-size:0.82rem;margin-top:10px;">📧 Confirmation sent to your email</p>
+    <button class="next-btn" style="margin-top:20px;" onclick="showSection('landing')">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="section">
+  <div class="admin-header">
+    <h2>⚙️ Chatkara Corner — Admin</h2>
+    <div class="admin-actions">
+      <button class="export-btn" onclick="exportExcel()">📊 Export Excel</button>
+      <button onclick="loadAdminData()" style="background:#4D96FF;color:white;border:none;padding:12px 20px;border-radius:12px;font-weight:800;cursor:pointer;font-family:'Baloo 2',cursive;">🔄 Refresh</button>
+      <button onclick="showSection('landing')" style="background:rgba(255,255,255,0.1);color:white;border:2px solid rgba(255,255,255,0.2);padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer;">← Exit</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-stats">
+      <div class="stat-card"><div class="stat-num" id="statOrders">0</div><div class="stat-label">Total Orders</div></div>
+      <div class="stat-card"><div class="stat-num" id="statRevenue">₹0</div><div class="stat-label">Total Revenue</div></div>
+      <div class="stat-card"><div class="stat-num" id="statBatata">0</div><div class="stat-label">Total Plates</div></div>
+      <div class="stat-card"><div class="stat-num" id="statCombo">0</div><div class="stat-label">Total Combos</div></div>
+      <div class="stat-card"><div class="stat-num" id="statDelivered" style="color:#27ae60;">0</div><div class="stat-label">✅ Delivered</div></div>
+    </div>
+    <div class="orders-table-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>College ID</th><th>Phone</th>
+            <th>Email</th><th>Order</th><th>Amount</th>
+            <th>Screenshot</th><th>Approval</th><th>Status</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr><td colspan="11"><div class="no-orders"><h3>Loading orders... ⏳</h3></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CONFIG =====
+const OWNER_EMAIL = "selfdobby25@gmail.com";
+const EMAIL_ENABLED = true;
+const LOCAL_ORDERS_KEY = "puriPopOrders";
+const XLSX_SRC = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+const FIREBASE_APP_SRC = "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+const FIREBASE_DB_SRC = "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCnL_NyxLWXlHfe4h250WsnH0njrJyRbmA",
+  authDomain: "puripop-c969b.firebaseapp.com",
+  projectId: "puripop-c969b",
+  storageBucket: "puripop-c969b.firebasestorage.app",
+  messagingSenderId: "173797693274",
+  appId: "1:173797693274:web:c95d8cb7edf854f1024563",
+  measurementId: "G-J5X677GNRD"
+};
+const PRICES = { papdi:40, tikki:40, mix:45, combotikki:82, combopapdi:82 };
+const NAMES  = { papdi:"Papdi Chaat", tikki:"Tikki Chaat", mix:"Mix Chaat", combotikki:"Combo (Mix + Tikki Chaat)", combopapdi:"Combo (Papdi + Mix Chaat)" };
+
+// ===== STATE =====
+let cart = { papdi:0, tikki:0, mix:0, combotikki:0, combopapdi:0 };
+let customerData = {};
+let screenshotFile = null;
+let screenshotBase64 = "";
+let adminOrders = [];
+let db = null, fbFns = null;
+let xlsxReadyPromise = null;
+let firebaseReadyPromise = null;
+
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === "true") return resolve();
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error("Script load failed: " + src)), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => {
+      script.dataset.loaded = "true";
+      resolve();
+    };
+    script.onerror = () => reject(new Error("Script load failed: " + src));
+    document.head.appendChild(script);
+  });
+}
+
+async function ensureXlsxReady() {
+  if (!xlsxReadyPromise) {
+    xlsxReadyPromise = (async () => {
+      if (!window.XLSX) await loadScriptOnce(XLSX_SRC);
+    })();
+  }
+  return xlsxReadyPromise;
+}
+
+async function ensureFirebaseReady() {
+  if (db && fbFns) return;
+  if (!firebaseReadyPromise) {
+    firebaseReadyPromise = (async () => {
+      const [{ initializeApp }, firestore] = await Promise.all([
+        import(FIREBASE_APP_SRC),
+        import(FIREBASE_DB_SRC)
+      ]);
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = firestore.getFirestore(app);
+      fbFns = {
+        collection: firestore.collection,
+        addDoc: firestore.addDoc,
+        getDocs: firestore.getDocs,
+        doc: firestore.doc,
+        updateDoc: firestore.updateDoc,
+        deleteDoc: firestore.deleteDoc,
+        query: firestore.query,
+        where: firestore.where
+      };
+    })().catch(err => {
+      firebaseReadyPromise = null;
+      throw err;
+    });
+  }
+  return firebaseReadyPromise;
+}
+
+function initImageAssets() {
+  const assets = window.IMAGE_ASSETS || {};
+
+  document.querySelectorAll(".item-emoji[data-image-key]").forEach(el => {
+    const key = el.getAttribute("data-image-key");
+    const src = assets[key];
+    if (!src) return;
+    el.classList.add("image");
+    el.innerHTML = `<img src="${src}" alt="${key}" loading="lazy" decoding="async" fetchpriority="low" width="68" height="68" />`;
+  });
+
+  const qrImage = document.getElementById("qrImage");
+  if (qrImage && assets.qr) {
+    qrImage.src = assets.qr;
+    qrImage.loading = "lazy";
+    qrImage.decoding = "async";
+    qrImage.style.display = "block";
+    const fallback = document.getElementById("qrFallback");
+    if (fallback) fallback.style.display = "none";
+    const helper = document.getElementById("qrHelpText");
+    if (helper) helper.style.display = "none";
+  }
+}
+
+// ===== CURSOR =====
+document.addEventListener('mousemove', e => {
+  const c = document.getElementById('cursor');
+  c.style.left = e.clientX + 'px';
+  c.style.top  = e.clientY + 'px';
+});
+
+// ===== NAVIGATION =====
+function showSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  document.querySelectorAll('.section').forEach(s => {
+    s.classList.remove('active');
+    s.scrollTop = 0;
+  });
+
+  target.classList.add('active');
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  requestAnimationFrame(() => {
+    target.scrollTop = 0;
+    window.scrollTo(0, 0);
+  });
+
+  if (window.location.hash !== "#" + id) {
+    history.replaceState(null, "", "#" + id);
+  }
+}
+
+// ===== MENU =====
+function toggleItem(item) {
+  if (cart[item] === 0) {
+    cart[item] = 1;
+    document.getElementById('card-'+item).classList.add('selected');
+    document.getElementById('qty-'+item).style.display = 'flex';
+  }
+  updateCart();
+}
+['papdi','tikki','mix','combotikki','combopapdi'].forEach(function(item){
+  document.getElementById('card-'+item).addEventListener('click', function(e){
+    if(e.target.classList.contains('qty-btn')||e.target.classList.contains('qty-num')) return;
+    toggleItem(item);
+  });
+});
+function changeQty(item, delta, e) {
+  if(e) e.stopPropagation();
+  if(cart[item]===0) return;
+  const nextQty = cart[item] + delta;
+  if (nextQty <= 0) {
+    cart[item] = 0;
+    document.getElementById('card-'+item).classList.remove('selected');
+    document.getElementById('qty-'+item).style.display = 'none';
+    document.getElementById('num-'+item).textContent = 1;
+    updateCart();
+    return;
+  }
+  cart[item] = nextQty;
+  document.getElementById('num-'+item).textContent = nextQty;
+  updateCart();
+}
+function updateCart() {
+  const total = Object.keys(cart).reduce((s,k)=>s+cart[k]*PRICES[k],0);
+  const count = Object.values(cart).reduce((s,v)=>s+v,0);
+  const footer = document.getElementById('cartFooter');
+  if(count>0){
+    footer.classList.add('visible');
+    document.getElementById('cartItems').textContent = count+' item(s) selected';
+    document.getElementById('cartTotal').textContent = '₹'+total;
+  } else { footer.classList.remove('visible'); }
+}
+function goToForm() {
+  const total = Object.keys(cart).reduce((s,k)=>s+cart[k]*PRICES[k],0);
+  if(total===0){ showToast('Please select at least one item! 🌶️'); return; }
+  let html='';
+  Object.keys(cart).forEach(k=>{
+    if(cart[k]>0) html+=`<div class="summary-row"><span>${NAMES[k]} × ${cart[k]}</span><span>₹${cart[k]*PRICES[k]}</span></div>`;
+  });
+  document.getElementById('formSummary').innerHTML = html;
+  document.getElementById('formTotal').textContent = '₹'+total;
+  showSection('orderform');
+}
+
+// ===== DUPLICATE CHECK via Firebase =====
+async function isDuplicate(phone, email, collegeId) {
+  if(!db || !fbFns) return false;
+  try {
+    const { collection, getDocs, query, where } = fbFns;
+    const ref = collection(db,'orders');
+    const [q1,q2,q3] = await Promise.all([
+      getDocs(query(ref, where('phone','==',phone))),
+      getDocs(query(ref, where('email','==',email))),
+      getDocs(query(ref, where('collegeId','==',collegeId)))
+    ]);
+    if(!q1.empty) return 'Phone Number';
+    if(!q2.empty) return 'Email';
+    if(!q3.empty) return 'College ID';
+    return false;
+  } catch(e){ return false; }
+}
+
+async function goToPayment() {
+  const name     = document.getElementById('custName').value.trim();
+  const id       = document.getElementById('custId').value.trim();
+  const email    = document.getElementById('custEmail').value.trim();
+  const phone    = document.getElementById('custPhone').value.trim();
+  if(!name||!id||!email||!phone){ showToast('Please fill all fields! 📝'); return; }
+  if(!/^\S+@\S+\.\S+$/.test(email)){ showToast('Invalid email! 📧'); return; }
+  if(phone.length!==10){ showToast('Enter valid 10-digit phone! 📱'); return; }
+
+  showLoading('Checking details... 🔍');
+  try {
+    await ensureFirebaseReady();
+  } catch (e) {
+    console.warn('Firebase unavailable, continuing with local duplicate check.', e);
+  }
+  const dup = await isDuplicate(phone, email, id);
+  hideLoading();
+
+  if(dup){ showDuplicatePopup(dup); return; }
+
+  const orders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
+  const dupPhone = orders.find(o => o.phone === phone);
+  const dupEmail = orders.find(o => o.email === email);
+  const dupId = orders.find(o => o.collegeId === id);
+  if (dupPhone) { showDuplicatePopup("Phone Number"); return; }
+  if (dupEmail) { showDuplicatePopup("Email"); return; }
+  if (dupId) { showDuplicatePopup("College ID"); return; }
+
+  customerData = { name, collegeId:id, email, phone };
+  const total = Object.keys(cart).reduce((s,k)=>s+cart[k]*PRICES[k],0);
+  document.getElementById('payAmount').textContent = '₹'+total;
+  showSection('payment');
+}
+
+function showDuplicatePopup(field) {
+  const d = document.createElement('div');
+  d.id = 'dupPopup';
+  d.style.cssText = `position:fixed;inset:0;background:rgba(26,10,46,0.95);z-index:9999;
+    display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(10px);`;
+  d.innerHTML = `
+    <div style="background:white;border-radius:24px;padding:35px 30px;max-width:360px;width:100%;text-align:center;
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+      <div style="font-size:4rem;margin-bottom:10px;">🚫</div>
+      <h2 style="font-family:'Baloo 2',cursive;font-size:1.6rem;color:#1a0a2e;margin-bottom:10px;">Already Booked!</h2>
+      <p style="color:#666;line-height:1.7;margin-bottom:15px;">
+        This <strong style="color:#FF3CAC;">${field}</strong> has already placed a pre-booking.<br>
+        <span style="font-size:0.85rem;">Each student can order <strong>only once</strong>.</span>
+      </p>
+      <div style="background:#fff0f0;border-radius:12px;padding:14px;margin-bottom:20px;border:2px solid #ffdddd;">
+        <p style="font-size:0.85rem;color:#e74c3c;font-weight:700;">⚠️ Duplicate orders not allowed!</p>
+        <p style="font-size:0.8rem;color:#999;margin-top:4px;">Contact stall if this is a mistake.</p>
+      </div>
+      <button onclick="document.getElementById('dupPopup').remove()"
+        style="background:linear-gradient(135deg,#FF3CAC,#FF6B35);color:white;border:none;
+        padding:14px 35px;border-radius:50px;font-size:1rem;font-weight:800;cursor:pointer;
+        font-family:'Baloo 2',cursive;width:100%;">OK, Got It</button>
+    </div>`;
+  document.body.appendChild(d);
+}
+
+// ===== UPI =====
+function copyUPI(text) {
+  navigator.clipboard.writeText(text).then(()=>showToast('Copied! 📋'));
+}
+
+// ===== SCREENSHOT PREVIEW =====
+function previewScreenshot(e) {
+  screenshotFile = e.target.files[0];
+  if(!screenshotFile) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    screenshotBase64 = ev.target.result;
+    const preview = document.getElementById('uploadPreview');
+    preview.src = screenshotBase64;
+    preview.style.display = 'block';
+    document.getElementById('uploadArea').style.borderColor = 'var(--green)';
+    showToast('Screenshot ready! ✅');
+  };
+  reader.readAsDataURL(screenshotFile);
+}
+
+// ===== UPLOAD TO IMGBB =====
+async function uploadToImgbb(base64) {
+  if (!base64) throw new Error("No screenshot found");
+  if (!base64.startsWith("data:image/")) return base64;
+
+  const res = await fetch("/api/upload", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ imageDataUrl: base64 })
+  });
+  const data = await res.json();
+  if (res.ok && data.url) {
+    const rawUrl = data.url;
+    const normalized = normalizeScreenshotUrl(rawUrl);
+    if (normalized) return normalized;
+  }
+  throw new Error((data && data.error) || "Screenshot upload failed");
+}
+
+function normalizeScreenshotUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  const clean = url.trim();
+  if (!clean) return "";
+  if (clean.startsWith("http://")) return "https://" + clean.slice(7);
+  return clean;
+}
+
+function buildCustomerEmailPayload(order) {
+  return {
+    to_email: order.email,
+    to_name: order.name,
+    stall_name: "Chatkara Corner",
+    order_items: order.orderText || "",
+    total_amount: "Rs." + (order.total || 0),
+    college: order.college || "CIMAGE College, Patna",
+    order_id: order.id,
+    screenshot_url: order.screenshot || ""
+  };
+}
+
+async function sendOwnerNewOrderEmail(order) {
+  if (!EMAIL_ENABLED) return { ok: false, error: "Email disabled" };
+  const screenshotUrl = normalizeScreenshotUrl(order.screenshot || order.screenshotUrl || order.screenshot_url || "");
+  if (!screenshotUrl) return { ok: false, error: "Missing screenshot URL" };
+  const ownerPayload = {
+    to_email: OWNER_EMAIL,
+    owner_email: OWNER_EMAIL,
+    email: OWNER_EMAIL,
+    reply_to: order.email,
+    customer_name: order.name,
+    customer_id: order.collegeId,
+    customer_email: order.email,
+    customer_phone: order.phone,
+    order_items: order.orderText || "",
+    total_amount: "Rs." + (order.total || 0),
+    order_id: order.id,
+    timestamp: order.timestamp,
+    screenshot_url: screenshotUrl,
+    payment_screenshot: screenshotUrl,
+    screenshot: screenshotUrl,
+    screenshotUrl: screenshotUrl,
+    paymentScreenshot: screenshotUrl,
+    image_url: screenshotUrl,
+    imageUrl: screenshotUrl,
+    attachment_url: screenshotUrl,
+    attachmentUrl: screenshotUrl,
+    screenshot_link: screenshotUrl,
+    screenshotLink: screenshotUrl,
+    payment_url: screenshotUrl,
+    paymentUrl: screenshotUrl,
+    payment_proof_url: screenshotUrl,
+    paymentProofUrl: screenshotUrl,
+    proof_url: screenshotUrl,
+    proofUrl: screenshotUrl,
+    screenshot_html: `<a href="${screenshotUrl}" target="_blank">View Payment Screenshot</a>`
+  };
+  try {
+    if (ownerPayload.screenshot_url !== screenshotUrl) {
+      return { ok: false, error: "Screenshot payload mismatch" };
+    }
+    const res = await fetch("/api/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "owner", payload: ownerPayload })
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      return { ok: false, error: data.error || "Owner email failed" };
+    }
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error };
+  }
+}
+
+async function sendCustomerApprovalEmail(order) {
+  if (!EMAIL_ENABLED) return { ok: true, skipped: true };
+  const customerPayload = buildCustomerEmailPayload(order);
+  try {
+    const res = await fetch("/api/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "customer", payload: customerPayload })
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      return { ok: false, error: data.error || "Customer email failed" };
+    }
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error };
+  }
+}
+
+// ===== SUBMIT ORDER =====
+async function submitOrder() {
+  if (!screenshotBase64) {
+    showToast("Please upload payment screenshot first.");
+    return;
+  }
+  try {
+    await ensureFirebaseReady();
+  } catch (e) {
+    showToast("Database unavailable. Please try again.");
+    return;
+  }
+
+  const total = Object.keys(cart).reduce((s, k) => s + cart[k] * PRICES[k], 0);
+  const orderItems = [];
+  Object.keys(cart).forEach(k => {
+    if (cart[k] > 0) orderItems.push(`${NAMES[k]} x ${cart[k]} = Rs.${cart[k] * PRICES[k]}`);
+  });
+  const orderText = orderItems.join("\n");
+  const timestamp = new Date().toLocaleString("en-IN");
+  const orderId = "PP" + Date.now();
+
+  let screenshotUrl = "";
+  try {
+    showLoading("Uploading screenshot...");
+    screenshotUrl = await uploadToImgbb(screenshotBase64);
+    hideLoading();
+  } catch (e) {
+    hideLoading();
+    showToast("Screenshot upload failed. Please try again.");
+    return;
+  }
+
+  showLoading("Preparing order...");
+  const orderData = {
+    id: orderId,
+    orderId,
+    timestamp,
+    name: customerData.name,
+    collegeId: customerData.collegeId,
+    email: customerData.email,
+    phone: customerData.phone,
+    college: "CIMAGE College, Patna",
+    papdiQty: cart.papdi,
+    tikkiQty: cart.tikki,
+    mixQty: cart.mix,
+    comboTikkiQty: cart.combotikki,
+    comboPapdiQty: cart.combopapdi,
+    orderText,
+    total,
+    screenshot: screenshotUrl,
+    screenshotUrl: screenshotUrl,
+    screenshot_url: screenshotUrl,
+    approved: false,
+    customerEmailSent: false,
+    delivered: false,
+    createdAtMs: Date.now()
+  };
+
+  if (EMAIL_ENABLED) {
+    showLoading("Sending owner notification...");
+    const ownerResult = await sendOwnerNewOrderEmail(orderData);
+    if (!ownerResult.ok) {
+      hideLoading();
+      console.error("Owner email failed:", ownerResult.error);
+      showToast("Owner email failed. Order not submitted.");
+      return;
+    }
+  }
+
+  showLoading("Saving order to cloud...");
+  try {
+    const { collection, addDoc } = fbFns;
+    const ref = await addDoc(collection(db, "orders"), orderData);
+    orderData._docId = ref.id;
+  } catch (e) {
+    hideLoading();
+    showToast("Error saving order! Try again.");
+    return;
+  }
+
+  const localOrders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
+  localOrders.push(orderData);
+  localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(localOrders));
+
+  hideLoading();
+
+  // SHOW CONFIRMATION
+  document.getElementById('confirmDetails').innerHTML = `
+    <div class="confirm-row"><span>Order ID</span><strong>${orderId}</strong></div>
+    <div class="confirm-row"><span>Name</span><strong>${customerData.name}</strong></div>
+    <div class="confirm-row"><span>College ID</span><strong>${customerData.collegeId}</strong></div>
+    <div class="confirm-row"><span>Items</span><strong>${orderItems.join(', ')}</strong></div>
+    <div class="confirm-row"><span>Total Paid</span><strong style="color:var(--pink);font-family:'Baloo 2',cursive;font-size:1.2rem;">Rs.${total}</strong></div>
+  `;
+
+  // RESET
+  cart = {papdi:0, tikki:0, mix:0, combotikki:0, combopapdi:0};
+  screenshotBase64=''; screenshotFile=null; customerData={};
+  ['papdi','tikki','mix','combotikki','combopapdi'].forEach(item=>{
+    document.getElementById('card-'+item).classList.remove('selected');
+    document.getElementById('qty-'+item).style.display='none';
+    document.getElementById('num-'+item).textContent=1;
+  });
+  document.getElementById('cartFooter').classList.remove('visible');
+  showSection('confirmation');
+}
+
+// ===== ADMIN =====
+function openAdminLogin(){ document.getElementById('adminLogin').classList.add('open'); }
+function closeAdminLogin(){ document.getElementById('adminLogin').classList.remove('open'); }
+async function checkAdmin() {
+  const password = document.getElementById('adminPass').value;
+  if (!password) {
+    showToast("Enter admin password.");
+    return;
+  }
+
+  try {
+    const res = await fetch("/api/admin-auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password })
+    });
+    if (!res.ok) {
+      showToast("Wrong password!");
+      return;
+    }
+    closeAdminLogin();
+    document.getElementById('adminPass').value='' ;
+    showSection('admin');
+    loadAdminData();
+  } catch (err) {
+    showToast("Admin auth unavailable.");
+  }
+}
+document.getElementById('adminPass').addEventListener('keydown', e=>{ if(e.key==='Enter') void checkAdmin(); });
+
+async function loadAdminData() {
+  showLoading("Loading orders...");
+  let orders = [];
+  const tbody = document.getElementById("ordersTableBody");
+  try {
+    await ensureFirebaseReady();
+  } catch (e) {
+    console.warn("Firebase unavailable, loading local orders only.", e);
+  }
+
+  try {
+    if (db && fbFns) {
+      const { collection, getDocs } = fbFns;
+      const snapshot = await getDocs(collection(db, "orders"));
+      orders = snapshot.docs.map(docSnap => ({ ...docSnap.data(), _docId: docSnap.id }));
+      orders.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    }
+  } catch (e) {
+    console.error("Cloud load failed, fallback to local:", e);
+  }
+
+  if (orders.length === 0) {
+    orders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]")
+      .map(o => ({ ...o, _docId: o._docId || o.id }))
+      .reverse();
+  }
+
+  adminOrders = orders;
+
+  if (orders.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="11"><div class="no-orders"><h3>No orders yet!</h3><p>Orders will appear here after students book.</p></div></td></tr>';
+    document.getElementById("statOrders").textContent = 0;
+    document.getElementById("statRevenue").textContent = "Rs.0";
+    document.getElementById("statBatata").textContent = 0;
+    document.getElementById("statCombo").textContent = 0;
+    document.getElementById("statDelivered").textContent = 0;
+    hideLoading();
+    return;
+  }
+
+  let totalRevenue = 0, totalBatata = 0, totalCombo = 0, totalDelivered = 0;
+  tbody.innerHTML = orders.map((o, i) => {
+    totalRevenue += Number(o.total || 0);
+    totalBatata += Number(o.papdiQty || 0) + Number(o.tikkiQty || 0) + Number(o.mixQty || 0);
+    totalCombo += Number(o.comboTikkiQty || 0) + Number(o.comboPapdiQty || 0);
+    const isDelivered = !!o.delivered;
+    const isApproved = !!o.approved;
+    const rowId = o._docId || o.id || String(i);
+    if (isDelivered) totalDelivered += 1;
+
+    const ssUrl = normalizeScreenshotUrl(
+      o.screenshot ||
+      o.screenshotUrl ||
+      o.screenshot_url ||
+      o.payment_screenshot ||
+      o.paymentScreenshot ||
+      o.image_url ||
+      o.imageUrl ||
+      o.attachment_url ||
+      o.attachmentUrl ||
+      o.screenshot_link ||
+      o.screenshotLink ||
+      ""
+    );
+    const ssBtn = ssUrl
+      ? `<button class="ss-btn" onclick="viewScreenshotByDoc('${rowId}')">View</button>`
+      : `<span class="no-ss">No file</span>`;
+
+    const approvalBtn = isApproved
+      ? `<button class="approval-btn approved" type="button" disabled>Approved</button>`
+      : `<button class="approval-btn pending" type="button" onclick="approveOrder('${rowId}')">Verify & Approve</button>`;
+    const approvalNote = isApproved
+      ? `<div class="approval-note">Verified by admin</div>`
+      : `<div class="approval-note">View screenshot, then verify</div>`;
+    const customerState = o.customerEmailSent
+      ? `<div class="customer-state sent">Customer Emailed</div>`
+      : `<div class="customer-state pending">Waiting Customer Email</div>`;
+
+    const statusBtn = isDelivered
+      ? `<button class="badge-delivered" onclick="toggleDelivered('${rowId}')">Delete</button>`
+      : `<button class="badge-pending" onclick="toggleDelivered('${rowId}')">Delivered</button>`;
+
+    return `<tr style="${isDelivered ? "opacity:0.55;background:#f9fff9;" : ""}">
+      <td><strong>#${orders.length - i}</strong></td>
+      <td>${o.name || "-"}</td>
+      <td>${o.collegeId || "-"}</td>
+      <td>${o.phone || "-"}</td>
+      <td style="font-size:0.75rem;">${o.email || "-"}</td>
+      <td style="font-size:0.75rem;">${(o.orderText || "").replace(/\n/g, "<br>")}</td>
+      <td><strong style="color:var(--pink)">Rs.${o.total || 0}</strong></td>
+      <td>${ssBtn}</td>
+      <td>${approvalBtn}${approvalNote}${customerState}</td>
+      <td>${statusBtn}</td>
+      <td style="font-size:0.72rem;">${o.timestamp || "-"}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("statOrders").textContent = orders.length;
+  document.getElementById("statRevenue").textContent = "Rs." + totalRevenue;
+  document.getElementById("statBatata").textContent = totalBatata;
+  document.getElementById("statCombo").textContent = totalCombo;
+  document.getElementById("statDelivered").textContent = totalDelivered;
+  hideLoading();
+}
+
+async function approveOrder(docId) {
+  const target = adminOrders.find(o => (o._docId || o.id) === docId);
+  if (!target) return;
+  if (target.approved) {
+    showToast("Order already approved.");
+    return;
+  }
+  if (!target.screenshot && !target.screenshotUrl) {
+    showToast("No screenshot found. Cannot approve.");
+    return;
+  }
+
+  showLoading("Approving and sending customer email...");
+  const mailResult = await sendCustomerApprovalEmail(target);
+  if (!mailResult.ok) {
+    hideLoading();
+    showToast("Approval failed: customer email not sent.");
+    return;
+  }
+
+  const updates = {
+    approved: true,
+    customerEmailSent: true,
+    approvedAt: new Date().toISOString()
+  };
+
+  try {
+    if (db && fbFns) {
+      const { doc, updateDoc } = fbFns;
+      await updateDoc(doc(db, "orders", docId), updates);
+    }
+  } catch (e) {
+    hideLoading();
+    showToast("Approved mail sent, but cloud update failed.");
+    return;
+  }
+
+  const localOrders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
+  const localIdx = localOrders.findIndex(o => (o._docId || o.id) === docId);
+  if (localIdx > -1) {
+    localOrders[localIdx] = { ...localOrders[localIdx], ...updates };
+    localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(localOrders));
+  }
+
+  hideLoading();
+  await loadAdminData();
+  showToast(mailResult.skipped ? "Approved. Email disabled in config." : "Approved. Customer email sent.");
+}
+
+async function toggleDelivered(docId) {
+  const target = adminOrders.find(o => (o._docId || o.id) === docId);
+  if (!target) return;
+
+  // If already delivered, second click deletes the order.
+  if (target.delivered) {
+    const ok = confirm("This order is delivered. Delete it now?");
+    if (!ok) return;
+
+    try {
+      if (db && fbFns) {
+        const { doc, deleteDoc } = fbFns;
+        await deleteDoc(doc(db, "orders", docId));
+      }
+    } catch (e) {
+      showToast("Delete failed.");
+      return;
+    }
+
+    const localOrders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
+    const filtered = localOrders.filter(o => (o._docId || o.id) !== docId);
+    localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(filtered));
+    await loadAdminData();
+    showToast("Order deleted.");
+    return;
+  }
+
+  try {
+    if (db && fbFns) {
+      const { doc, updateDoc } = fbFns;
+      await updateDoc(doc(db, "orders", docId), { delivered: true });
+    }
+  } catch (e) {
+    showToast("Status update failed.");
+    return;
+  }
+
+  const localOrders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY) || "[]");
+  const localIdx = localOrders.findIndex(o => (o._docId || o.id) === docId);
+  if (localIdx > -1) {
+    localOrders[localIdx].delivered = true;
+    localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(localOrders));
+  }
+
+  await loadAdminData();
+  showToast("Marked delivered.");
+}
+
+function viewScreenshotByDoc(docId) {
+  const order = adminOrders.find(o => (o._docId || o.id) === docId);
+  const ss = order && normalizeScreenshotUrl(
+    order.screenshot ||
+    order.screenshotUrl ||
+    order.screenshot_url ||
+    order.payment_screenshot ||
+    order.paymentScreenshot ||
+    order.image_url ||
+    order.imageUrl ||
+    order.attachment_url ||
+    order.attachmentUrl ||
+    order.screenshot_link ||
+    order.screenshotLink ||
+    ""
+  );
+  if (!ss) {
+    showToast("No screenshot uploaded!");
+    return;
+  }
+  document.getElementById("ssModalImg").src = ss;
+  document.getElementById("ssModal").classList.add("open");
+}
+
+function viewScreenshot(url) {
+  document.getElementById("ssModalImg").src = url;
+  document.getElementById("ssModal").classList.add("open");
+}
+
+async function exportExcel() {
+  const orders = adminOrders || [];
+  if (orders.length === 0) {
+    showToast("No orders to export!");
+    return;
+  }
+  try {
+    await ensureXlsxReady();
+  } catch (err) {
+    showToast("Export library failed to load.");
+    return;
+  }
+
+  const data = orders.map((o, i) => ({
+    "S.No": i + 1,
+    "Order ID": o.id || o.orderId || "",
+    "Name": o.name,
+    "College ID": o.collegeId,
+    "College": o.college,
+    "Email": o.email,
+    "Phone": o.phone,
+    "Papdi Chaat": o.papdiQty || 0,
+    "Tikki Chaat": o.tikkiQty || 0,
+    "Mix Chaat": o.mixQty || 0,
+    "Tikki+Mix Combo": o.comboTikkiQty || 0,
+    "Papdi+Mix Combo": o.comboPapdiQty || 0,
+    "Total Amount": "Rs." + (o.total || 0),
+    "Screenshot URL": normalizeScreenshotUrl(
+      o.screenshot ||
+      o.screenshotUrl ||
+      o.screenshot_url ||
+      o.payment_screenshot ||
+      o.paymentScreenshot ||
+      o.image_url ||
+      o.imageUrl ||
+      o.attachment_url ||
+      o.attachmentUrl ||
+      o.screenshot_link ||
+      o.screenshotLink ||
+      ""
+    ),
+    "Approval": o.approved ? "Approved" : "Pending Approval",
+    "Status": o.delivered ? "Delivered" : "Pending",
+    "Order Time": o.timestamp
+  }));
+
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Orders");
+  XLSX.writeFile(wb, "PuriPop_Orders_" + new Date().toLocaleDateString("en-IN").replace(/\//g, "-") + ".xlsx");
+  showToast("Excel exported!");
+}
+
+// ===== HELPERS =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+function showLoading(text) {
+  document.getElementById('loadingText').textContent = text||'Loading...';
+  document.getElementById('loading').classList.add('visible');
+}
+function hideLoading() { document.getElementById('loading').classList.remove('visible'); }
+initImageAssets();
+const initialSection = (window.location.hash || "").replace("#", "");
+if (initialSection && document.getElementById(initialSection)?.classList.contains("section")) {
+  showSection(initialSection);
+} else {
+  showSection("landing");
+}
+</script>
+</body>
+</html>
+
+
